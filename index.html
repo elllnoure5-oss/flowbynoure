@@ -1,0 +1,413 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <title>Restaurant Marocain – Noure</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <style>
+        :root {
+            --green: #25D366;
+            --red: #FF3B30;
+            --black: #000000;
+            --white: #FFFFFF;
+            --bg: #f7f7f7;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+        }
+
+        body {
+            background: var(--bg);
+            color: var(--black);
+        }
+
+        header {
+            background: linear-gradient(135deg, var(--red), var(--green));
+            color: var(--white);
+            padding: 20px 16px;
+            text-align: center;
+        }
+
+        header h1 {
+            font-size: 2rem;
+            margin-bottom: 8px;
+        }
+
+        header p {
+            font-size: 0.95rem;
+            opacity: 0.9;
+        }
+
+        nav {
+            background: var(--white);
+            border-bottom: 1px solid #ddd;
+            display: flex;
+            justify-content: center;
+            gap: 12px;
+            padding: 10px;
+            flex-wrap: wrap;
+        }
+
+        nav a {
+            text-decoration: none;
+            color: var(--black);
+            font-size: 0.9rem;
+            padding: 6px 10px;
+            border-radius: 999px;
+            border: 1px solid #ddd;
+            background: #fff;
+        }
+
+        nav a:hover {
+            border-color: var(--green);
+            color: var(--green);
+        }
+
+        main {
+            max-width: 1000px;
+            margin: 0 auto;
+            padding: 20px 16px 40px;
+        }
+
+        section {
+            margin-bottom: 32px;
+            background: var(--white);
+            border-radius: 12px;
+            padding: 18px 16px;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.04);
+        }
+
+        section h2 {
+            font-size: 1.3rem;
+            margin-bottom: 8px;
+            color: var(--red);
+        }
+
+        .subtitle {
+            font-size: 0.9rem;
+            color: #666;
+            margin-bottom: 12px;
+        }
+
+        .two-columns {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 16px;
+        }
+
+        @media (min-width: 768px) {
+            .two-columns {
+                grid-template-columns: 1.2fr 0.8fr;
+            }
+        }
+
+        .hero-text {
+            font-size: 0.95rem;
+            line-height: 1.5;
+        }
+
+        .hero-image {
+            width: 100%;
+            border-radius: 12px;
+            background: #eee;
+            height: 200px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #777;
+            font-size: 0.9rem;
+        }
+
+        .btn-row {
+            margin-top: 14px;
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            padding: 10px 16px;
+            border-radius: 999px;
+            font-size: 0.9rem;
+            text-decoration: none;
+            border: none;
+            cursor: pointer;
+        }
+
+        .btn-primary {
+            background: var(--green);
+            color: var(--white);
+        }
+
+        .btn-primary:hover {
+            opacity: 0.9;
+        }
+
+        .btn-outline {
+            border: 1px solid #ccc;
+            background: var(--white);
+            color: var(--black);
+        }
+
+        .btn-outline:hover {
+            border-color: var(--green);
+            color: var(--green);
+        }
+
+        .menu-grid {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 16px;
+        }
+
+        @media (min-width: 700px) {
+            .menu-grid {
+                grid-template-columns: 1fr 1fr;
+            }
+        }
+
+        .menu-card {
+            border-radius: 10px;
+            border: 1px solid #eee;
+            padding: 12px;
+            background: #fafafa;
+        }
+
+        .menu-card h3 {
+            font-size: 1rem;
+            margin-bottom: 6px;
+            color: var(--green);
+        }
+
+        .menu-items {
+            font-size: 0.9rem;
+            line-height: 1.5;
+        }
+
+        .lang-block {
+            margin-top: 10px;
+            padding-top: 8px;
+            border-top: 1px dashed #ddd;
+            font-size: 0.9rem;
+        }
+
+        .lang-label {
+            font-weight: 600;
+            font-size: 0.85rem;
+            text-transform: uppercase;
+            color: #555;
+            margin-bottom: 4px;
+        }
+
+        .contact-info {
+            font-size: 0.95rem;
+            line-height: 1.6;
+        }
+
+        footer {
+            text-align: center;
+            font-size: 0.8rem;
+            color: #777;
+            padding: 16px;
+        }
+
+        .whatsapp-icon {
+            margin-right: 6px;
+            font-size: 1.1rem;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- HEADER -->
+    <header id="home">
+        <h1>Restaurant Marocain – Noure</h1>
+        <p>Saveurs marocaines, tacos, pizza, panini, sandwichs et desserts – sur place ou à emporter.</p>
+    </header>
+
+    <!-- NAVIGATION -->
+    <nav>
+        <a href="#home">Accueil</a>
+        <a href="#menu">Menu</a>
+        <a href="#about">À propos</a>
+        <a href="#contact">Contact</a>
+        <a href="#order">Commander</a>
+    </nav>
+
+    <main>
+        <!-- HERO / HOME -->
+        <section>
+            <h2>Accueil</h2>
+            <p class="subtitle">Bienvenue – Bienvenue dans votre coin de cuisine marocaine.</p>
+
+            <div class="two-columns">
+                <div class="hero-text">
+                    <p>
+                        Découvrez une sélection de plats marocains, tacos, pizzas, paninis, sandwichs,
+                        boissons et desserts, préparés avec amour et des ingrédients frais.
+                    </p>
+                    <p style="margin-top: 8px;">
+                        Commandez facilement par WhatsApp, emportez vos plats ou dégustez sur place.
+                    </p>
+
+                    <div class="btn-row">
+                        <a class="btn btn-primary" href="#order">
+                            <span class="whatsapp-icon">📱</span>
+                            Commander sur WhatsApp
+                        </a>
+                        <a class="btn btn-outline" href="#menu">
+                            Voir le menu complet
+                        </a>
+                    </div>
+
+                    <div class="lang-block">
+                        <div class="lang-label">ARABE</div>
+                        <p>
+                            مرحباً بكم في مطعمكم المغربي. نقدم لكم أطباق مغربية، تاكوس، بيتزا،
+                            بانيني، سندويتشات، مشروبات وحلويات، مع إمكانية الطلب عبر واتساب
+                            أو الأكل في المكان.
+                        </p>
+                    </div>
+                </div>
+
+                <div class="hero-image">
+                    Ici, vous pouvez ajouter une vraie photo de vos plats (tagine, tacos, etc.).
+                </div>
+            </div>
+        </section>
+
+        <!-- MENU -->
+        <section id="menu">
+            <h2>Menu</h2>
+            <p class="subtitle">Nos catégories principales – à adapter selon vos plats.</p>
+
+            <div class="menu-grid">
+                <div class="menu-card">
+                    <h3>Tacos Marocains</h3>
+                    <div class="menu-items">
+                        Poulet, viande hachée, mixte, sauce maison, frites, fromage.
+                    </div>
+                    <div class="lang-block">
+                        <div class="lang-label">ARABE</div>
+                        <p>تاكوس مغربي بالدجاج، الكفتة، ميكس، صلصة خاصة، بطاطا مقلية وجبن.</p>
+                    </div>
+                </div>
+
+                <div class="menu-card">
+                    <h3>Pizza</h3>
+                    <div class="menu-items">
+                        Margherita, 4 fromages, viande hachée, poulet, légumes, spéciale maison.
+                    </div>
+                    <div class="lang-block">
+                        <div class="lang-label">ARABE</div>
+                        <p>بيتزا مارجريتا، أربعة أجبان، كفتة، دجاج، خضار وبيتزا خاصة بالمطعم.</p>
+                    </div>
+                </div>
+
+                <div class="menu-card">
+                    <h3>Panini & Sandwiches</h3>
+                    <div class="menu-items">
+                        Panini poulet, panini thon, sandwich merguez, sandwich escalope, etc.
+                    </div>
+                    <div class="lang-block">
+                        <div class="lang-label">ARABE</div>
+                        <p>بانيني بالدجاج أو التونة، سندويتشات بالمرقاز، الإسكالوب وغيرها.</p>
+                    </div>
+                </div>
+
+                <div class="menu-card">
+                    <h3>Boissons & Desserts</h3>
+                    <div class="menu-items">
+                        Sodas, jus, thé marocain, pâtisseries marocaines, gâteaux, glaces.
+                    </div>
+                    <div class="lang-block">
+                        <div class="lang-label">ARABE</div>
+                        <p>مشروبات غازية، عصائر، شاي مغربي، حلويات مغربية، كيك وآيس كريم.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ABOUT -->
+        <section id="about">
+            <h2>À propos</h2>
+            <p class="subtitle">Un coin de Maroc, là où vous êtes.</p>
+
+            <p>
+                Notre restaurant marocain est né d’une passion pour la cuisine familiale,
+                les saveurs authentiques et l’accueil chaleureux. Nous préparons chaque plat
+                avec des ingrédients frais, des épices marocaines et un souci du détail.
+            </p>
+
+            <div class="lang-block">
+                <div class="lang-label">ARABE</div>
+                <p>
+                    مطعمنا المغربي مبني على حب المطبخ العائلي والنكهات الأصيلة
+                    والجو الدافئ. نحضر أطباقنا بمكونات طازجة وتوابل مغربية واهتمام
+                    بالتفاصيل.
+                </p>
+            </div>
+        </section>
+
+        <!-- CONTACT -->
+        <section id="contact">
+            <h2>Contact</h2>
+            <p class="subtitle">Pour toute question ou réservation.</p>
+
+            <div class="contact-info">
+                <p><strong>Adresse :</strong> À compléter (rue, ville, code postal).</p>
+                <p><strong>Téléphone :</strong> À compléter.</p>
+                <p><strong>Horaires :</strong> À compléter (par exemple : 11h–23h, 7j/7).</p>
+            </div>
+
+            <div class="lang-block">
+                <div class="lang-label">ARABE</div>
+                <p>
+                    العنوان، الهاتف، ومواعيد العمل يمكنكم تعديلها هنا حسب معلومات المطعم.
+                </p>
+            </div>
+        </section>
+
+        <!-- ORDER / WHATSAPP -->
+        <section id="order">
+            <h2>Commander</h2>
+            <p class="subtitle">Commandez facilement par WhatsApp.</p>
+
+            <p>
+                Cliquez sur le bouton ci‑dessous pour envoyer un message WhatsApp avec votre commande.
+                Vous pouvez adapter le numéro et le texte du message.
+            </p>
+
+            <div class="btn-row" style="margin-top: 12px;">
+                <!-- Remplacez 000000000000 par votre numéro WhatsApp au format international -->
+                <a class="btn btn-primary"
+                   href="https://wa.me/000000000000?text=Bonjour%20je%20souhaite%20commander%20chez%20Restaurant%20Marocain%20Noure"
+                   target="_blank">
+                    <span class="whatsapp-icon">💬</span>
+                    Commander via WhatsApp
+                </a>
+            </div>
+
+            <div class="lang-block">
+                <div class="lang-label">ARABE</div>
+                <p>
+                    يمكنكم الضغط على زر واتساب لإرسال طلبكم مباشرة. لا تنسوا تغيير رقم الهاتف
+                    في الرابط إلى رقمكم الحقيقي.
+                </p>
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        © 2026 Restaurant Marocain – Noure. Site HTML simple, prêt pour GitHub Pages.
+    </footer>
+
+</body>
+</html>
